@@ -1,0 +1,6 @@
+{
+  "name": "Pousada Estrela do Mar — Itapema SC",
+  "description": "Pousada para excursões, famílias, escolas e amigos na Meia Praia, Itapema SC. Conforto, tranquilidade e clima de praia o ano todo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

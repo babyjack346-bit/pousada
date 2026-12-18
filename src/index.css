@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", "Lora", Georgia, serif;
+  --font-script: "Caveat", cursive;
+  --color-cream: #FAF8F4;
+  --color-navy: #06405D;
+  --color-navy-dark: #01486A;
+  --color-ocean: #057FB3;
+  --color-aqua: #46B5DB;
+  --color-sand: #E7C673;
+  --color-sand-dark: #DFB759;
+  --color-gold-rule: #D6B77A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF8F4;
+    color: #08405D;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FAF8F4;
+  }
+}
+
+.hero-text-shadow {
+  text-shadow: 0 2px 18px rgba(3, 38, 60, 0.35);
+}
+
+.hero-title-shadow {
+  text-shadow: 0 4px 28px rgba(2, 34, 54, 0.32);
+}
+
+.collage-fade-mask {
+  background: linear-gradient(
+    90deg,
+    #FAF8F4 0%,
+    rgba(250, 248, 244, 0.96) 14%,
+    rgba(250, 248, 244, 0.72) 28%,
+    rgba(250, 248, 244, 0.25) 42%,
+    rgba(250, 248, 244, 0) 58%
+  );
+}
+
+.banner-blue-fade {
+  background: linear-gradient(
+    90deg,
+    #027DB3 0%,
+    #027DB3 28%,
+    rgba(2, 125, 179, 0.92) 40%,
+    rgba(2, 125, 179, 0.55) 54%,
+    rgba(2, 125, 179, 0.1) 70%,
+    rgba(2, 125, 179, 0) 84%
+  );
+}
+
+.footer-wave-bg {
+  background: linear-gradient(180deg, #03547A 0%, #014668 55%, #013F5E 100%);
+}
+
+.carousel-scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.carousel-scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
