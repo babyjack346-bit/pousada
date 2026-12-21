@@ -15,6 +15,7 @@ import {
 import { HeroSection } from './components/HeroSection';
 import { InsideHouseSection } from './components/InsideHouseSection';
 import { ScrollCarousel } from './components/ScrollCarousel';
+import { BeachLocationSection } from './components/BeachLocationSection';
 import { BookingSection } from './components/BookingSection';
 import { AccommodationsInfoSection } from './components/AccommodationsInfoSection';
 import { WhatsAppFilterModal } from './components/WhatsAppFilterModal';
@@ -235,7 +236,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 5. Rooms Gallery Carousel — ALL 19 uploaded room photos */}
+        {/* 5. Rooms Gallery Carousel — ALL 36 updated room photos */}
         <section id="quartos" className="w-full bg-[#FAF8F4] pt-6 sm:pt-8 pb-6 sm:pb-8">
           <div className="w-full max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-10">
             <GoldRuleHeading className="mb-5 sm:mb-6">
@@ -248,13 +249,14 @@ export default function App() {
               aspectClass="aspect-[16/10]"
               cardWidthClass="w-[78vw] sm:w-[46%] lg:w-[calc((100%-42px)/4)]"
               ariaLabel="Galeria de quartos com rolagem horizontal"
+              allowPortraitFit
             />
           </div>
         </section>
 
-        {/* 6. Audience Strip */}
-        <section id="meia-praia" className="w-full bg-[#FAF8F4] pt-3 sm:pt-4 pb-6 sm:pb-8">
-          <div className="w-full max-w-[1140px] mx-auto px-5 sm:px-8 lg:px-10">
+        {/* 6. Audience Strip + Meia Praia & Building Showcase */}
+        <section id="meia-praia" className="w-full bg-[#FAF8F4] pt-3 sm:pt-4 pb-8 sm:pb-10">
+          <div className="w-full max-w-[1260px] mx-auto px-5 sm:px-8 lg:px-10">
             <GoldRuleHeading>Excursão, família, escola ou amigos.</GoldRuleHeading>
 
             <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-y-4">
@@ -272,6 +274,8 @@ export default function App() {
                 </div>
               ))}
             </div>
+
+            <BeachLocationSection onSelectPhoto={openPhotoById} />
           </div>
         </section>
 

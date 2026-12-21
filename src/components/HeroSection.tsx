@@ -26,32 +26,32 @@ export function HeroSection({ onOpenWhatsApp }: HeroSectionProps) {
       id="inicio"
       className="relative w-full min-h-[620px] lg:min-h-[690px] xl:min-h-[720px] overflow-hidden bg-[#04648E] flex flex-col justify-between"
     >
-      {/* Background Video (exact user-uploaded video) */}
+      {/* Background Video (exact user-uploaded video, brighter and clearer) */}
       <video
         autoPlay
         loop
         muted
         playsInline
         poster={HERO_POSTER_SRC}
-        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
+        className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none brightness-[1.12] contrast-[1.03] saturate-[1.04]"
         aria-hidden="true"
       >
         <source src={HERO_VIDEO_SRC} type="video/mp4" />
       </video>
 
-      {/* Atmospheric sky tint at top for header legibility matching reference */}
+      {/* Subtle sky tint at top for header legibility matching reference */}
       <div
-        className="absolute inset-x-0 top-0 h-32 md:h-36 bg-gradient-to-b from-[#9AD3F2]/80 via-[#69BCE7]/45 to-transparent pointer-events-none"
+        className="absolute inset-x-0 top-0 h-28 md:h-32 bg-gradient-to-b from-[#B2DDF5]/58 via-[#83C8EC]/22 to-transparent pointer-events-none"
         aria-hidden="true"
       />
 
-      {/* Measured left ocean-teal scrim so white hero copy has high contrast over any video frame */}
+      {/* Light left ocean-teal scrim so video shines brighter while white copy stays legible */}
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#025A82]/82 via-[#0471A0]/48 to-[#0471A0]/10 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-r from-[#025A82]/48 via-[#0471A0]/18 to-transparent pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-[#034C6E]/35 via-transparent to-transparent pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-t from-[#034C6E]/14 via-transparent to-transparent pointer-events-none"
         aria-hidden="true"
       />
 

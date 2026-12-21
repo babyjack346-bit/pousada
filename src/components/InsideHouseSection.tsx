@@ -8,7 +8,7 @@ interface InsideHouseSectionProps {
 }
 
 export function InsideHouseSection({ onSelectPhoto }: InsideHouseSectionProps) {
-  const [facade, hall, kitchenMain, kitchenFridges] = HOUSE_PHOTOS;
+  const [facade, hall, kitchenMain] = HOUSE_PHOTOS;
 
   return (
     <section
@@ -47,7 +47,7 @@ export function InsideHouseSection({ onSelectPhoto }: InsideHouseSectionProps) {
               </h3>
 
               <p className="mt-4 text-[15px] sm:text-[15.5px] text-[#1E3B49] leading-[1.52] max-w-[295px]">
-                Fachada segura na Rua 226, nº 433, salão amplo com mesas, cozinha equipada com fogão industrial, freezer e geladeiras, além de banheiros práticos para grupos.
+                Fachada segura na Rua 226, nº 433, refeitório amplo com mesas e churrasqueira, cozinha com fogão industrial, freezer, geladeiras, micro-ondas e área externa coberta.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2.5">
@@ -125,30 +125,16 @@ export function InsideHouseSection({ onSelectPhoto }: InsideHouseSectionProps) {
           </div>
         </div>
 
-        {/* All 4 Inside-the-House Photos Strip (shows 03 kitchen view cleanly as well) */}
-        <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
-          {[facade, hall, kitchenMain, kitchenFridges].map((photo) => (
-            <button
-              key={`strip-${photo.id}`}
-              type="button"
-              onClick={() => onSelectPhoto(photo.id)}
-              className="group relative aspect-[16/10] w-full overflow-hidden rounded-[12px] shadow-[0_4px_14px_rgba(6,52,78,0.08)] bg-[#E7ECEF] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#057FB3]"
-              aria-label={`Ampliar foto: ${photo.title}`}
-            >
-              <img
-                src={photo.src}
-                alt={photo.alt}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.05]"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#053149]/80 via-[#053149]/35 to-transparent px-3 py-2 text-left">
-                <span className="text-white text-[12px] sm:text-[12.5px] font-semibold leading-tight block truncate">
-                  {photo.title}
-                </span>
-              </div>
-            </button>
-          ))}
+        {/* All 11 Updated Inside-the-House Photos Carousel */}
+        <div className="mt-5">
+          <ScrollCarousel
+            photos={HOUSE_PHOTOS}
+            onSelectPhoto={onSelectPhoto}
+            aspectClass="aspect-[16/10]"
+            cardWidthClass="w-[78vw] sm:w-[46%] lg:w-[calc((100%-42px)/4)]"
+            ariaLabel="Galeria de áreas comuns, cozinha e estrutura da pousada com rolagem"
+            showCaption
+          />
         </div>
 
         {/* Scrollable Bathrooms Gallery */}

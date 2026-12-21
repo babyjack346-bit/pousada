@@ -8,6 +8,8 @@ interface ScrollCarouselProps {
   aspectClass?: string;
   cardWidthClass?: string;
   ariaLabel: string;
+  showCaption?: boolean;
+  allowPortraitFit?: boolean;
 }
 
 export function ScrollCarousel({
@@ -16,6 +18,8 @@ export function ScrollCarousel({
   aspectClass = 'aspect-[16/9]',
   cardWidthClass = 'w-[78vw] sm:w-[46%] lg:w-[calc((100%-42px)/4)]',
   ariaLabel,
+  showCaption = false,
+  allowPortraitFit = false,
 }: ScrollCarouselProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);
@@ -97,31 +101,54 @@ export function ScrollCarousel({
         onScroll={updateScrollState}
         className="flex gap-3 sm:gap-3.5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 pt-1 px-0.5 carousel-scrollbar-hide"
       >
-        {photos.map((photo) => (
-          <button
-            key={photo.id}
-            type="button"
-            onClick={() => onSelectPhoto(photo.id)}
-            className={`group relative shrink-0 snap-start ${cardWidthClass} ${aspectClass} overflow-hidden rounded-[12px] shadow-[0_4px_14px_rgba(6,52,78,0.09)] bg-[#E7ECEF] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#057FB3]`}
-            aria-label={`Ampliar foto: ${photo.title}`}
-          >
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.04]"
-            />
-            <div
-              className="absolute inset-0 bg-gradient-to-t from-[#053149]/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-end p-3 text-left"
-              aria-hidden="true"
+        {photos.map((photo) => {
+          const isPortraitFit = allowPortraitFit && photo.orientation === 'portrait';
+          return (
+            <button
+              key={photo.id}
+              type="button"
+              onClick={() => onSelectPhoto(photo.id)}
+              className={`group relative shrink-0 snap-start ${cardWidthClass} ${aspectClass} overflow-hidden rounded-[12px] shadow-[0_4px_14px_rgba(6,52,78,0.09)] bg-[#DCE6EC] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#057FB3]`}
+              aria-label={`Ampliar foto: ${photo.title}`}
             >
-              <span className="text-white text-[12.5px] font-semibold leading-tight drop-shadow-sm">
-                {photo.title}
-              </span>
-            </div>
-          </button>
-        ))}
+              {isPortraitFit && (
+                <img
+                  src={photo.src}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="absolute inset-0 w-full h-full object-cover scale-110 blur-md opacity-70 pointer-events-none"
+                />
+              )}
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className={`relative z-10 w-full h-full ${
+                  isPortraitFit ? 'object-contain' : 'object-cover object-center'
+                } transition-transform duration-300 group-hover:scale-[1.04]`}
+              />
+              {showCaption ? (
+                <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#053149]/85 via-[#053149]/35 to-transparent px-3 py-2 text-left">
+                  <span className="text-white text-[12px] sm:text-[12.5px] font-semibold leading-tight block truncate drop-shadow-sm">
+                    {photo.title}
+                  </span>
+                </div>
+              ) : (
+                <div
+                  className="absolute inset-0 z-20 bg-gradient-to-t from-[#053149]/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-end p-3 text-left"
+                  aria-hidden="true"
+                >
+                  <span className="text-white text-[12.5px] font-semibold leading-tight drop-shadow-sm">
+                    {photo.title}
+                  </span>
+                </div>
+              )}
+            </button>
+          );
+        })}
       </div>
 
       {/* Subtle Scroll Controls & Progress Line (matches gold & navy aesthetic) */}
