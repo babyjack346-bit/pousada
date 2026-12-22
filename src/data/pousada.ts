@@ -191,10 +191,10 @@ export const HOUSE_PHOTOS: RoomPhoto[] = [
   },
   {
     id: 'house-hall',
-    src: '/assets/aistudio/WhatsApp_Image_2026-12-21_at_19.55.18_923ec879.jpeg',
-    alt: 'Salão e refeitório amplo com mesas longas brancas, bancos, cadeiras e escada para o piso superior',
+    src: '/assets/aistudio/Sal_o_branco_de_refei__es_iluminado_f37751a5.png',
+    alt: 'Salão e refeitório branco e bem iluminado com mesas longas, bancos, cadeiras e escada para o piso superior',
     title: 'Salão e refeitório amplo',
-    detail: 'Área ampla e coberta com mesas longas, bancos, cadeiras e acesso interno aos andares.',
+    detail: 'Área ampla, clara e coberta com mesas longas, bancos, cadeiras e acesso interno aos andares.',
     orientation: 'landscape',
   },
   {
@@ -268,58 +268,6 @@ export const HOUSE_PHOTOS: RoomPhoto[] = [
     title: 'Área externa coberta',
     detail: 'Pátio coberto com bancos brancos para descanso após a praia e banheiro de apoio.',
     orientation: 'landscape',
-  },
-];
-
-/** Fotos dos banheiros enviadas pelo usuário (carrossel vertical na Página 2) */
-export const BATHROOM_PHOTOS: RoomPhoto[] = [
-  {
-    id: 'bath-30',
-    src: '/assets/aistudio/30_ce87dfc8.jpg',
-    alt: 'Banheiro revestido em cerâmica cinza com box de vidro, chuveiro e espelho',
-    title: 'Banheiro 01 — Box de vidro',
-    detail: 'Revestimento claro, box de vidro, ventilação natural e chuveiro elétrico.',
-    orientation: 'portrait',
-  },
-  {
-    id: 'bath-31',
-    src: '/assets/aistudio/31_caf80847.jpg',
-    alt: 'Banheiro amplo com box de canto, janela e espelho triplo',
-    title: 'Banheiro 02 — Amplo',
-    detail: 'Espaço confortável com box de canto, janela de ventilação e pia com espelho.',
-    orientation: 'portrait',
-  },
-  {
-    id: 'bath-32',
-    src: '/assets/aistudio/32_72d1b32e.jpg',
-    alt: 'Banheiro claro com box fechado, vaso com caixa acoplada e lavatório',
-    title: 'Banheiro 03 — Prático',
-    detail: 'Acabamento claro, box fechado, espelho e janela para arejamento.',
-    orientation: 'portrait',
-  },
-  {
-    id: 'bath-33',
-    src: '/assets/aistudio/33_3ef2d68d.jpg',
-    alt: 'Banheiro em tom bege claro com box de correr, chuveiro e janela',
-    title: 'Banheiro 04 — Tom claro',
-    detail: 'Ambiente higienizado em cerâmica clara com box de correr e janela basculante.',
-    orientation: 'portrait',
-  },
-  {
-    id: 'bath-34',
-    src: '/assets/aistudio/34_f9cd239f.jpg',
-    alt: 'Banheiro revestido em cinza claro com box amplo, chuveiro e espelho',
-    title: 'Banheiro 05 — Revestimento cinza',
-    detail: 'Paredes totalmente revestidas, box com porta de correr e ótimo espaço interno.',
-    orientation: 'portrait',
-  },
-  {
-    id: 'bath-35',
-    src: '/assets/aistudio/35_5f29261a.jpg',
-    alt: 'Banheiro espaçoso com box de canto, revestimento marmorizado e espelho',
-    title: 'Banheiro 06 — Marmorizado',
-    detail: 'Banheiro amplo com box de canto, chuveiro elétrico e janela alta ventilada.',
-    orientation: 'portrait',
   },
 ];
 
@@ -684,11 +632,20 @@ export const BEACH_PHOTOS: RoomPhoto[] = [
     orientation: 'portrait',
     kind: 'video',
   },
+  {
+    id: 'beach-video-oporto',
+    src: '/assets/aistudio/SaveClip.App_AQOIpQ8RmpKJZQGC_vjvPNN6AwQN5bS5khHkXggdcOZsGJiVNo81k_-nr1NACG3UUzL4o5_JALC7BIPAXz3IADmh5qXtlJ6X9lxyZlM__1__63a8f0f8.mp4',
+    poster: '/assets/extracted/beach-video-poster-oporto.jpg',
+    alt: 'Vídeo noturno do letreiro Píer O Porto com a Roda Gigante iluminada em Itapema',
+    title: 'Píer O Porto iluminado',
+    detail: 'Vista de perto da Roda Gigante acesa e do letreiro do Píer O Porto em Itapema SC.',
+    orientation: 'portrait',
+    kind: 'video',
+  },
 ];
 
 export const ALL_ROOM_PHOTOS: RoomPhoto[] = [
   ...HOUSE_PHOTOS,
-  ...BATHROOM_PHOTOS,
   COLLAGE_PHOTOS.main,
   COLLAGE_PHOTOS.topRight,
   COLLAGE_PHOTOS.bottomRight,

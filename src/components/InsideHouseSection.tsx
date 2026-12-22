@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { BATHROOM_PHOTOS, HOUSE_PHOTOS, PALM_LEAF_SRC } from '../data/pousada';
+import { HOUSE_PHOTOS, PALM_LEAF_SRC } from '../data/pousada';
 import { ScrollCarousel } from './ScrollCarousel';
 
 interface InsideHouseSectionProps {
@@ -52,10 +52,10 @@ export function InsideHouseSection({ onSelectPhoto }: InsideHouseSectionProps) {
 
               <div className="mt-6 flex flex-wrap gap-2.5">
                 <a
-                  href="#banheiros"
+                  href="#quartos"
                   className="group inline-flex items-center gap-2 rounded-full border border-[#07405C]/65 hover:border-[#07405C] hover:bg-[#07405C] text-[#07405C] hover:text-white px-5 py-2.5 text-[13.5px] font-semibold transition-all duration-150 whitespace-nowrap"
                 >
-                  <span>Ver banheiros</span>
+                  <span>Ver quartos</span>
                   <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
                 </a>
               </div>
@@ -137,24 +137,6 @@ export function InsideHouseSection({ onSelectPhoto }: InsideHouseSectionProps) {
           />
         </div>
 
-        {/* Scrollable Bathrooms Gallery */}
-        <div id="banheiros" className="mt-9 sm:mt-10 scroll-mt-6">
-          <div className="flex items-center justify-center gap-4 sm:gap-6 mb-5 sm:mb-6">
-            <span className="hidden sm:block h-[1.5px] flex-1 max-w-[230px] bg-gradient-to-r from-transparent via-[#E0C384] to-[#D6B46B]" />
-            <h3 className="font-serif text-[#07405C] text-[23px] sm:text-[28px] lg:text-[31px] font-bold leading-snug text-center text-balance">
-              Banheiros práticos e bem cuidados.
-            </h3>
-            <span className="hidden sm:block h-[1.5px] flex-1 max-w-[230px] bg-gradient-to-l from-transparent via-[#E0C384] to-[#D6B46B]" />
-          </div>
-
-          <ScrollCarousel
-            photos={BATHROOM_PHOTOS}
-            onSelectPhoto={onSelectPhoto}
-            aspectClass="aspect-[3/4]"
-            cardWidthClass="w-[62vw] sm:w-[32%] md:w-[24%] lg:w-[calc((100%-42px)/4)]"
-            ariaLabel="Galeria de banheiros da pousada com rolagem"
-          />
-        </div>
       </div>
     </section>
   );

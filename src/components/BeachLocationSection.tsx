@@ -128,8 +128,8 @@ export function BeachLocationSection({
         <strong className="font-semibold text-[#07405C]">600 metros da areia</strong>, pertinho do Píer, da Roda Gigante e de toda a orla da Meia Praia.
       </p>
 
-      {/* Symmetric 4-column showcase: updated Pier photo + 3 looping videos */}
-      <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+      {/* Symmetric 5-column showcase: updated Pier photo + 4 looping videos */}
+      <div className="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5">
         {BEACH_PHOTOS.map((item) =>
           item.kind === 'video' ? (
             <InlineVideoCard

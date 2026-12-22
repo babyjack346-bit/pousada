@@ -200,7 +200,7 @@ export function AccommodationsInfoSection({ onOpenWhatsApp }: AccommodationsInfo
           <button
             type="button"
             onClick={onOpenWhatsApp}
-            className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-b from-[#EED286] to-[#DFBC63] hover:from-[#F2D993] hover:to-[#E4C26B] text-[#073A54] px-7 py-3.5 text-[13.5px] font-bold tracking-[0.04em] uppercase shadow-[0_6px_18px_rgba(7,52,78,0.14)] transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+            className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-b from-[#FF8C1A] to-[#EA580C] hover:from-[#FF9D3B] hover:to-[#F96714] text-white px-7 py-3.5 text-[13.5px] font-extrabold tracking-[0.04em] uppercase shadow-[0_10px_28px_rgba(234,88,12,0.42)] hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C] focus-visible:ring-offset-2"
           >
             <WhatsAppIcon className="w-4 h-4 shrink-0" />
             <span>Consultar no WhatsApp</span>
