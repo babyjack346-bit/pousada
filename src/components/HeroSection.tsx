@@ -193,16 +193,16 @@ export function HeroSection({ onOpenWhatsApp }: HeroSectionProps) {
             </div>
           </div>
 
-          {/* Warm Sand Gold Primary CTA — opens pre-WhatsApp filter modal */}
-          <div className="mt-7">
+          {/* Vibrant Orange Primary CTA — opens pre-WhatsApp filter modal */}
+          <div className="mt-6">
             <button
               type="button"
               onClick={onOpenWhatsApp}
-              className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-b from-[#EED286] to-[#DFBC63] hover:from-[#F2D993] hover:to-[#E4C26B] text-[#073A54] px-7 sm:px-8 py-3.5 sm:py-4 text-[13px] sm:text-[14.5px] font-bold tracking-[0.04em] uppercase shadow-[0_10px_28px_rgba(3,40,62,0.3)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap"
+              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#FF8C1A] to-[#EA580C] hover:from-[#FF9D3B] hover:to-[#F96714] text-white px-5 sm:px-6 py-2.5 sm:py-3 text-[11.5px] sm:text-[12.5px] font-extrabold tracking-[0.04em] uppercase shadow-[0_10px_26px_rgba(234,88,12,0.48)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white whitespace-nowrap"
             >
-              <WhatsAppIcon className="w-5 h-5 shrink-0" />
+              <WhatsAppIcon className="w-4 h-4 shrink-0" />
               <span>CONSULTAR RESERVA NO WHATSAPP</span>
-              <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
+              <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
             </button>
           </div>
         </div>
