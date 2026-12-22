@@ -22,7 +22,8 @@ function InlineVideoCard({
   isModalOpen,
   onToggleMute,
   onOpenModal,
-}: InlineVideoCardProps) {
+  className = 'aspect-[3/4]',
+}: InlineVideoCardProps & { className?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -41,7 +42,9 @@ function InlineVideoCard({
   }, [isModalOpen]);
 
   return (
-    <div className="group relative aspect-[3/4] w-full overflow-hidden rounded-[14px] shadow-[0_6px_22px_rgba(6,52,78,0.12)] bg-[#072638]">
+    <div
+      className={`group relative w-full overflow-hidden rounded-[14px] shadow-[0_6px_22px_rgba(6,52,78,0.12)] bg-[#072638] ${className}`}
+    >
       <video
         ref={videoRef}
         src={item.src}
@@ -111,6 +114,62 @@ export function BeachLocationSection({
   isModalOpen = false,
 }: BeachLocationSectionProps) {
   const [unmutedId, setUnmutedId] = useState<string | null>(null);
+  const portraitItems = BEACH_PHOTOS.filter((item) => item.orientation !== 'landscape');
+  const landscapeItems = BEACH_PHOTOS.filter((item) => item.orientation === 'landscape');
+  const topRow = portraitItems.slice(0, 4);
+  const bottomPortraits = portraitItems.slice(4);
+
+  const renderItem = (item: RoomPhoto, className = 'aspect-[3/4]') =>
+    item.kind === 'video' ? (
+      <InlineVideoCard
+        key={item.id}
+        item={item}
+        className={className}
+        isUnmuted={!isModalOpen && unmutedId === item.id}
+        isModalOpen={isModalOpen}
+        onToggleMute={() =>
+          setUnmutedId((prev) => (prev === item.id ? null : item.id))
+        }
+        onOpenModal={() => {
+          setUnmutedId(null);
+          onSelectPhoto(item.id);
+        }}
+      />
+    ) : (
+      <button
+        key={item.id}
+        type="button"
+        onClick={() => {
+          setUnmutedId(null);
+          onSelectPhoto(item.id);
+        }}
+        className={`group relative w-full overflow-hidden rounded-[14px] shadow-[0_6px_22px_rgba(6,52,78,0.12)] bg-[#DCE6EC] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#057FB3] ${className}`}
+        aria-label={`Ampliar foto: ${item.title}`}
+      >
+        <img
+          src={item.src}
+          alt={item.alt}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.04]"
+        />
+        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#03263B]/90 via-[#03263B]/45 to-transparent px-3.5 pt-10 pb-3 text-left">
+          <span className="inline-flex items-center gap-1 text-[#EED286] text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.07em]">
+            <MapPinIcon className="w-3 h-3 shrink-0" />
+            <span>Itapema SC</span>
+          </span>
+          <p className="mt-0.5 font-serif text-white text-[15px] sm:text-[17px] font-bold leading-snug drop-shadow-sm">
+            {item.title}
+          </p>
+        </div>
+        <div
+          className="absolute top-2.5 right-2.5 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#042F46]/70 group-hover:bg-[#042F46] text-white flex items-center justify-center backdrop-blur-sm transition-colors"
+          aria-hidden="true"
+        >
+          <Maximize2 className="w-3.5 h-3.5" />
+        </div>
+      </button>
+    );
 
   return (
     <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-[#DFC48B]/60">
@@ -128,60 +187,26 @@ export function BeachLocationSection({
         <strong className="font-semibold text-[#07405C]">600 metros da areia</strong>, pertinho do Píer, da Roda Gigante e de toda a orla da Meia Praia.
       </p>
 
-      {/* Symmetric 5-column showcase: updated Pier photo + 4 looping videos */}
-      <div className="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5">
-        {BEACH_PHOTOS.map((item) =>
-          item.kind === 'video' ? (
-            <InlineVideoCard
-              key={item.id}
-              item={item}
-              isUnmuted={!isModalOpen && unmutedId === item.id}
-              isModalOpen={isModalOpen}
-              onToggleMute={() =>
-                setUnmutedId((prev) => (prev === item.id ? null : item.id))
-              }
-              onOpenModal={() => {
-                setUnmutedId(null);
-                onSelectPhoto(item.id);
-              }}
-            />
-          ) : (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => {
-                setUnmutedId(null);
-                onSelectPhoto(item.id);
-              }}
-              className="group relative aspect-[3/4] w-full overflow-hidden rounded-[14px] shadow-[0_6px_22px_rgba(6,52,78,0.12)] bg-[#DCE6EC] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#057FB3]"
-              aria-label={`Ampliar foto: ${item.title}`}
-            >
-              <img
-                src={item.src}
-                alt={item.alt}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.04]"
-              />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#03263B]/90 via-[#03263B]/45 to-transparent px-3.5 pt-10 pb-3 text-left">
-                <span className="inline-flex items-center gap-1 text-[#EED286] text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.07em]">
-                  <MapPinIcon className="w-3 h-3 shrink-0" />
-                  <span>Itapema SC</span>
-                </span>
-                <p className="mt-0.5 font-serif text-white text-[15px] sm:text-[17px] font-bold leading-snug drop-shadow-sm">
-                  {item.title}
-                </p>
-              </div>
-              <div
-                className="absolute top-2.5 right-2.5 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#042F46]/70 group-hover:bg-[#042F46] text-white flex items-center justify-center backdrop-blur-sm transition-colors"
-                aria-hidden="true"
-              >
-                <Maximize2 className="w-3.5 h-3.5" />
-              </div>
-            </button>
-          )
-        )}
+      {/* Top Row: 4 vertical cards (Pier photo + 3 vertical videos) */}
+      <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        {topRow.map((item) => renderItem(item, 'aspect-[3/4]'))}
       </div>
+
+      {/* Bottom Row: 2 vertical videos + wide landscape drone video aligned flush */}
+      {(bottomPortraits.length > 0 || landscapeItems.length > 0) && (
+        <div className="mt-3.5 sm:mt-4 grid grid-cols-2 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
+          {bottomPortraits.map((item) => (
+            <div key={item.id} className="lg:col-span-3">
+              {renderItem(item, 'aspect-[3/4] lg:h-full')}
+            </div>
+          ))}
+          {landscapeItems.map((item) => (
+            <div key={item.id} className="col-span-2 lg:col-span-6">
+              {renderItem(item, 'aspect-[16/9] lg:aspect-auto lg:h-full')}
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Subtle Address Line matching coastal frame */}
       <p className="mt-4 inline-flex w-full items-center justify-center gap-1.5 text-[13.5px] sm:text-[14px] font-medium text-[#315568]">
