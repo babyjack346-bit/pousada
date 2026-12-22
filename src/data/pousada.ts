@@ -5,6 +5,8 @@ export interface RoomPhoto {
   title: string;
   detail: string;
   orientation?: 'landscape' | 'portrait' | 'square';
+  kind?: 'image' | 'video';
+  poster?: string;
 }
 
 export interface BookingLeadData {
@@ -641,31 +643,46 @@ export const GALLERY_PHOTOS: RoomPhoto[] = [
   },
 ];
 
-/** Fotos da Meia Praia em Itapema SC (seção de localização) */
+/** Fotos e vídeos atualizados da Meia Praia e Píer de Itapema SC */
 export const BEACH_PHOTOS: RoomPhoto[] = [
   {
-    id: 'beach-aerial-bay',
-    src: '/assets/aistudio/840-576-o-que-fazer-em-meia-praia_4e9ff467.jpg',
-    alt: 'Vista aérea panorâmica da enseada de Meia Praia em Itapema SC com mar azul, faixa de areia e orla completa',
-    title: 'Orla de Meia Praia — Vista aérea',
-    detail: 'Enseada de águas calmas, faixa de areia extensa e completa estrutura de comércios e restaurantes.',
-    orientation: 'landscape',
+    id: 'beach-pier-day',
+    src: '/assets/aistudio/SaveClip.App_958296521_1330421712553311_4306326882859849267_n_67769804.png',
+    alt: 'Vista aérea diurna do Píer e da Roda Gigante de Itapema sobre o mar azul esverdeado',
+    title: 'Píer e Roda Gigante de dia',
+    detail: 'Um dos principais cartões-postais de Itapema, com lazer e gastronomia sobre o mar.',
+    orientation: 'portrait',
+    kind: 'image',
   },
   {
-    id: 'beach-shore',
-    src: '/assets/aistudio/meia-praia-itapema_ea21dc76.jpg',
-    alt: 'Beira-mar de Meia Praia em Itapema SC com ondas tranquilas, céu azul e prédios à beira da areia',
-    title: 'Beira-mar a 600 metros da pousada',
-    detail: 'Caminhada rápida e plana até a areia da Meia Praia — ideal para famílias e grupos.',
-    orientation: 'landscape',
+    id: 'beach-video-night',
+    src: '/assets/aistudio/SaveClip.App_AQP2Tbhncc8wGIEELmRp5VwJcOEMHulgXMrFPyd_tVbevIC8LM4l98eAzQPYH34noSMEgrVIU5CGqT4ArzoTHiJXhFUO-xdQ58OTDaQ_1ddeee5a.mp4',
+    poster: '/assets/extracted/beach-video-poster-night.jpg',
+    alt: 'Vídeo aéreo noturno da Roda Gigante e do Píer de Itapema iluminados na beira-mar',
+    title: 'Roda Gigante e Píer à noite',
+    detail: 'Show de luzes na orla de Itapema com restaurantes, música e vista para o mar.',
+    orientation: 'portrait',
+    kind: 'video',
   },
   {
-    id: 'beach-aerial-coast',
-    src: '/assets/aistudio/Meia-Praia-1-970x546_5135943e.jpg',
-    alt: 'Vista aérea da costa de Meia Praia com prédios, montanhas verdes ao fundo e extensa praia',
-    title: 'Meia Praia — Itapema SC',
-    detail: 'Um dos destinos mais procurados de Santa Catarina, com beleza natural em todas as estações.',
-    orientation: 'landscape',
+    id: 'beach-video-sunny',
+    src: '/assets/aistudio/SaveClip.App_AQMMSrp-0hGsSc8QmxPA8KpAjO8CmKMwMsoleElT8fQSgbDmGw0tTNK1A-gh28ktpmINbddZADBQtR8x40EBknJb0R1wX-UKNFYHzwQ_46a8737d.mp4',
+    poster: '/assets/extracted/beach-video-poster-sunny.jpg',
+    alt: 'Vídeo ensolarado da faixa de areia e das ondas tranquilas da Meia Praia em Itapema SC',
+    title: 'Beira-mar de Meia Praia ao sol',
+    detail: 'Águas tranquilas, céu azul e caminhada agradável a apenas 600 metros da pousada.',
+    orientation: 'portrait',
+    kind: 'video',
+  },
+  {
+    id: 'beach-video-aerial',
+    src: '/assets/aistudio/SaveClip.App_AQPMK_GyQ2_FRJgeKU1SObqLL3edoksnAK5qyUI6j9gDRXwgt-53lK7bE56V0gQk9hIU6gjeA4D9bkWQZMrD9HoXJfWcgB1CPMSJ4KY_f3a36aae.mp4',
+    poster: '/assets/extracted/beach-video-poster-aerial.jpg',
+    alt: 'Vídeo aéreo panorâmico mostrando o mar azul cristalino e a praia movimentada de Meia Praia',
+    title: 'Meia Praia vista de cima',
+    detail: 'Mar cristalino, guarda-sóis coloridos e toda a infraestrutura da orla catarinense.',
+    orientation: 'portrait',
+    kind: 'video',
   },
 ];
 

@@ -275,7 +275,10 @@ export default function App() {
               ))}
             </div>
 
-            <BeachLocationSection onSelectPhoto={openPhotoById} />
+            <BeachLocationSection
+              onSelectPhoto={openPhotoById}
+              isModalOpen={lightboxIndex !== null}
+            />
           </div>
         </section>
 
